@@ -1,0 +1,27 @@
+local Players = game:GetService("Players")  
+local LocalPlayer = Players.LocalPlayer  
+local Character = LocalPlayer.Character or LocalPlayer.CharacterAdded:Wait()  
+local Humanoid = Character:WaitForChild("Humanoid")  
+local RootPart = Character:WaitForChild("HumanoidRootPart")
+
+-- Configuration  
+local weaveKey = Enum.KeyCode.E -- Change this to your desired key  
+local weaveDistance = 7 -- Adjust the weave distance as needed  
+local weaveSpeed = 15 -- Adjust the weave speed as needed
+
+-- Function to weave  
+local function weave()  
+    local direction = RootPart.CFrame:VectorToWorldSpace(Vector3.new(weaveDistance, 0, 0))  
+    local targetPosition = direction.Position  
+      
+    Humanoid:MoveTo(targetPosition)  
+    Humanoid.WalkSpeed = weaveSpeed  
+end
+
+-- Keybind detection  
+local UserInputService = game:GetService("UserInputService")  
+UserInputService.InputBegan:Connect(function(input, gameProcessedEvent)  
+    if gameProcessedEvent or input.KeyCode ~= weaveKey then return end  
+      
+    weave()  
+end)  
